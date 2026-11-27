@@ -1,0 +1,8 @@
+__pycache__/
+# Private things live in the private home repo and are never committed here
+.worker/
+.opencode/
+config/
+private-skills/
+vault/
+.env*
