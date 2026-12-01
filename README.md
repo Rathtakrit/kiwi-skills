@@ -47,10 +47,10 @@ curl -fsSL https://raw.githubusercontent.com/Rathtakrit/kiwi-skills/main/gemini/
 
 - clones this repo into `~/kiwi-skills`, or updates it
 - links each skill into `~/.gemini/config/skills/`
-- links [the always-on rules](gemini/kiwi-skills-rules.md) into `~/.gemini/config/rules/`
+- links [the rules](gemini/kiwi-skills-rules.md) as `~/.gemini/GEMINI.md`, or tells you to add them by hand if you already have one
 - leaves your files and links alone and removes old links from this setup
 
-It no longer edits `~/.gemini/settings.json` or `~/.gemini/GEMINI.md`. `agy` reads each repo's `AGENTS.md` and `GEMINI.md` by default.
+It no longer edits `~/.gemini/settings.json`. `agy` reads each repo's `AGENTS.md` and `GEMINI.md` by default.
 
 Run it again to update. `bash ~/kiwi-skills/gemini/setup.sh --dry-run` only prints what it would do.
 

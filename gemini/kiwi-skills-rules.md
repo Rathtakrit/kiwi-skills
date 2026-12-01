@@ -1,6 +1,3 @@
----
-trigger: always_on
----
 # Rules for Gemini on project repos
 
 - Work only inside the project repo you were started in. Never open or work in `~/kiwi-home`: it is the private home

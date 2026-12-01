@@ -90,11 +90,12 @@ make_dir() {
 # Set link_state for the skill count; rules use the same link checks.
 link_path() {
     local src=$1 dst=$2
+    local skip_message=${3:-"Skip \"$dst\": leave the existing path untouched."}
     if [ -L "$dst" ] && [ "$dst" -ef "$src" ]; then
         action "Keep existing link \"$dst\"."
         link_state=already
     elif exists "$dst" && { [ "$dry_run" = no ] || ! stale_link "$dst"; }; then
-        action "Skip \"$dst\": leave the existing path untouched."
+        action "$skip_message"
         link_state=skipped
     else
         action "Link \"$src\" at \"$dst\"."
@@ -135,7 +136,7 @@ clean_links() {
 main() {
     local dry_run=no linked=0 already=0 skipped=0 verb='linked now'
     local default_url=https://github.com/Rathtakrit/kiwi-skills repo_url repo
-    local gemini config skills rules rule=kiwi-skills-rules.md dir skill link_state target
+    local gemini config skills rule=kiwi-skills-rules.md rules_src rules_dst old_rules dir skill link_state target
     if [ "$#" -eq 1 ] && [ "$1" = --dry-run ]; then
         dry_run=yes
         verb='would link'
@@ -151,19 +152,20 @@ main() {
     gemini=$HOME/.gemini
     config=$gemini/config
     skills=$config/skills
-    rules=$config/rules
+    rules_src=$repo/gemini/$rule
+    rules_dst=$gemini/GEMINI.md
+    old_rules=$config/rules/$rule
 
     get_repo
-    if [ "$dry_run" = no ] && [ ! -f "$repo/gemini/$rule" ]; then
-        fail "Missing rules file \"$repo/gemini/$rule\"."
+    if [ "$dry_run" = no ] && [ ! -f "$rules_src" ]; then
+        fail "Missing rules file \"$rules_src\"."
     fi
-    for dir in "$gemini" "$config" "$skills" "$rules"; do
+    for dir in "$gemini" "$config" "$skills"; do
         if exists "$dir" && ! regular_dir "$dir"; then
             fail "\"$dir\" is not a regular directory. Move it aside and run again."
         fi
     done
     make_dir "$skills"
-    make_dir "$rules"
     if [ -d "$repo" ]; then
         clean_links "$skills"
         for skill in "$repo"/skills/*; do
@@ -178,11 +180,17 @@ main() {
     else
         action "Link skills from \"$repo/skills\" after cloning; counts are not available yet."
     fi
-    link_path "$repo/gemini/$rule" "$rules/$rule"
+    link_path "$rules_src" "$rules_dst" \
+        "Skip \"$rules_dst\": add the rules by hand by appending the contents of \"$rules_src\" to it."
+    if regular_dir "${old_rules%/*}" && [ -L "$old_rules" ] &&
+        { [ "$old_rules" -ef "$rules_src" ] || [ "$(readlink "$old_rules" && printf '.')" = "$rules_src"$'\n.' ]; }; then
+        action "Remove link \"$old_rules\" to \"$rules_src\"."
+        [ "$dry_run" = yes ] || rm "$old_rules" || fail "Could not remove link \"$old_rules\"."
+    fi
     clean_links "$HOME/.agents/skills"
     clean_links "$gemini/skills"
-    if exists "$gemini/$rule"; then
-        printf 'You can delete "%s" and the @./%s line in "%s".\n' "$gemini/$rule" "$rule" "$gemini/GEMINI.md"
+    if exists "$gemini/$rule" && ! { [ -L "$rules_dst" ] && [ "$rules_dst" -ef "$rules_src" ]; }; then
+        printf 'You can delete "%s" and the @./%s line in "%s".\n' "$gemini/$rule" "$rule" "$rules_dst"
     fi
     printf 'Skills: %s %s, %s already linked, %s skipped.\n' "$linked" "$verb" "$already" "$skipped"
 }
