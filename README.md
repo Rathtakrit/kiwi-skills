@@ -1,6 +1,6 @@
 # kiwi-skills
 
-Agent skills for Claude Code and Gemini CLI. A skill is a folder with an instruction file (`SKILL.md`) that the agent
+Agent skills for Claude Code and Antigravity CLI (`agy`). A skill is a folder with a `SKILL.md` file that the agent
 loads when a task matches it.
 
 _One joke per skill, zero in the instructions._
@@ -37,20 +37,20 @@ for d in ~/kiwi-skills/skills/*/; do ln -s "${d%/}" ~/.claude/skills/; done
 
 Update with `git -C ~/kiwi-skills pull`.
 
-## Install or update for Gemini CLI
+## Install or update for Antigravity CLI (`agy`)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Rathtakrit/kiwi-skills/main/gemini/setup.sh | bash
 ```
 
-[gemini/setup.sh](gemini/setup.sh) works on macOS and Linux and needs `git` and `node`. It:
+[gemini/setup.sh](gemini/setup.sh) works on macOS and Linux and needs `git`. It:
 
 - clones this repo into `~/kiwi-skills`, or updates it
-- links each skill into Gemini, passing `--consent` to `gemini skills link`, and leaves any skill of yours with the
-  same name alone
-- makes Gemini read each repo's `AGENTS.md` (`context.fileName` in `~/.gemini/settings.json`)
-- adds [the rules](gemini/GEMINI.md) to `~/.gemini/GEMINI.md`
-- backs up each settings or instruction file before changing it
+- links each skill into `~/.gemini/config/skills/`
+- links [the always-on rules](gemini/kiwi-skills-rules.md) into `~/.gemini/config/rules/`
+- leaves your files and links alone and removes old links from this setup
+
+It no longer edits `~/.gemini/settings.json` or `~/.gemini/GEMINI.md`. `agy` reads each repo's `AGENTS.md` and `GEMINI.md` by default.
 
 Run it again to update. `bash ~/kiwi-skills/gemini/setup.sh --dry-run` only prints what it would do.
 

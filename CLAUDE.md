@@ -18,7 +18,7 @@ instruction files; a script goes to a worker, like any other code.
 - Every skill has a row in README.md. Add a new one to `~/.claude/skills` with a link.
 - A copied skill keeps its author's text and voice (no tagline added), and its folder gets `SOURCE.md` (source,
   commit, licence, what changed) and the author's `LICENSE`.
-- `gemini/` holds the Gemini CLI setup script and its rules.
+- `gemini/` holds the Antigravity CLI (`agy`) setup script and its rules.
 
 ## House style
 - **Description:** main use first, then the phrases that should start the skill (one per distinct case), then
