@@ -3,8 +3,6 @@
 Agent skills for Claude Code and Antigravity CLI (`agy`). A skill is a folder with a `SKILL.md` file that the agent
 loads when a task matches it.
 
-_One joke per skill, zero in the instructions._
-
 | Skill | What it does | Who starts it | Source |
 |---|---|---|---|
 | [find-the-cause](skills/find-the-cause/SKILL.md) | Debug in plain words, cause before fix | Claude | own |

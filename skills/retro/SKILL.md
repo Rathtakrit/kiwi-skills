@@ -5,8 +5,6 @@ description: End-of-session review. Finds the user's corrections, failures and r
 
 # Retro
 
-_Learn from this session before /clear eats it._
-
 ## 1. Look back
 Work from this conversation alone. List:
 - the user's corrections, in their own words

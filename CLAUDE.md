@@ -16,15 +16,15 @@ instruction files; a script goes to a worker, like any other code.
 ## Layout
 - One folder per skill under `skills/<name>/` with a `SKILL.md`. `name` in the frontmatter matches the folder name.
 - Every skill has a row in README.md. Add a new one to `~/.claude/skills` with a link.
-- A copied skill keeps its author's text and voice (no tagline added), and its folder gets `SOURCE.md` (source,
+- A copied skill keeps its author's text and voice, and its folder gets `SOURCE.md` (source,
   commit, licence, what changed) and the author's `LICENSE`.
 - `gemini/` holds the Antigravity CLI (`agy`) setup script and its rules.
 
 ## House style
 - **Description:** main use first, then the phrases that should start the skill (one per distinct case), then
   "For X, use Y" pointers to every skill it could be confused with.
-- **Body:** the title, one tagline line in italics (the humour lives there and in names), then short steps in plain
-  words, each ending on a bold "**Done when** …" that is checkable and exhaustive. Instructions stay literal.
+- **Body:** the title, then short steps in plain words, each ending on a bold "**Done when** …" that is checkable
+  and exhaustive. Instructions stay literal.
 - Say what to do. Hard safety lines (secrets, deleting, ask-first, force-push, merges) stay as "never".
 - Point to a rules file or another skill instead of repeating it. A template that gets pasted into a worker brief, an
   issue or a PR stays self-contained: workers can't follow those pointers.

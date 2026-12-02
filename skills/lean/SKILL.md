@@ -5,8 +5,6 @@ description: Cut what the reader doesn't need (repeats, filler, facts already ke
 
 # Lean
 
-_Every line pays rent or moves out._
-
 Lean cuts repeats, filler and extras, in lines, files and code. It never cuts a fact.
 
 **Done when** every line passes both tests below and nothing on the Never cut list is gone.

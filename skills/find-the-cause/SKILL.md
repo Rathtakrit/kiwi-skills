@@ -5,8 +5,6 @@ description: Debug in plain words, cause before fix. Use whenever something is b
 
 # Find the cause
 
-_No fix until the culprit confesses._
-
 Rule from the user: when something breaks, find the cause before changing anything. No fix is planned until the cause
 is known. Claude finds the cause and checks the fix. The fix itself goes to a worker (OpenCode or a night issue).
 

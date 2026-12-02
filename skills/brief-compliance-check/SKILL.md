@@ -5,8 +5,6 @@ description: Check finished work against the brief it was made from (a course as
 
 # Brief compliance check
 
-_The summary says done. The PDF may disagree._
-
 The question is always: does what was made do what the brief asked, and is it right? Scripts and worker summaries can't answer that.
 
 ## 1. Find every brief
