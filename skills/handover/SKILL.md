@@ -10,6 +10,11 @@ Write a handover note summarising the current conversation so a fresh agent can 
 older note. Add `.worker/` to `.git/info/exclude` if it isn't listed there. End your reply with the note's full path
 on its own line, so the user can paste it into the next session.
 
+Before the note, add this session's lessons, decisions and checked facts to `.worker/notes.md` in the same
+folder, one line each, in the `/retro` format:
+`- 2026-12-02 | lesson | <repo name> | What happened, and what to do instead.` The home session files them into the
+wiki. Skip lines `/retro` already wrote in this session.
+
 Include a "suggested skills" section in the note, naming which skills the next agent should load with the Skill tool.
 
 Do not duplicate content already kept elsewhere (briefs, the work log, issues, PRs, commits, diffs). Reference them

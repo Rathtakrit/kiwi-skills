@@ -9,7 +9,7 @@ _One joke per skill, zero in the instructions._
 |---|---|---|---|
 | [find-the-cause](skills/find-the-cause/SKILL.md) | Debug in plain words, cause before fix | Claude | own |
 | [lean](skills/lean/SKILL.md) | Cut repeats, filler and extra code while keeping every fact | Claude | own |
-| [retro](skills/retro/SKILL.md) | Review a session and propose up to 5 small fixes; you approve each | Claude or you | own |
+| [retro](skills/retro/SKILL.md) | Review a session and write each lesson as a note in `.worker/notes.md` | Claude or you | own |
 | [brief-compliance-check](skills/brief-compliance-check/SKILL.md) | Check finished work against its brief | Claude | own |
 | [grammar-check](skills/grammar-check/SKILL.md) | Grammar, logic and flow fixes without rewriting | Claude | [phuryn/pm-skills](https://github.com/phuryn/pm-skills), MIT |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | Write skills, CLAUDE.md and AGENTS.md that agents follow the same way every run | Claude | [mattpocock/skills](https://github.com/mattpocock/skills), MIT |
@@ -19,7 +19,7 @@ _One joke per skill, zero in the instructions._
 | [bro](skills/bro/SKILL.md) | Say the last reply again in plain words | You | pstack, MIT |
 | [ketchup](skills/ketchup/SKILL.md) | Catch up on a chat and every decision waiting on you | You | pstack, MIT |
 | [sharpen](skills/sharpen/SKILL.md) | Make a task deeper, not bigger, then rewrite the prompt | You | pstack, MIT |
-| [handover](skills/handover/SKILL.md) | A handover note for the next session | You | Matt Pocock's handoff, MIT |
+| [handover](skills/handover/SKILL.md) | A handover note for the next session, plus its lessons in `.worker/notes.md` | You | Matt Pocock's handoff, MIT |
 
 "You" means a type-only skill: in Claude Code it runs only when you type its name, such as `/ketchup`. Other agents
 may load it on their own.
